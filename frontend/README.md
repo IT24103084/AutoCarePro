@@ -22,5 +22,4 @@ AutoCarePro is a web-based car service and maintenance tracking system designed 
 
 ---
 
-## 🚀 https://github.com/IT24103186/AutoCarePro.git
-## 🚀 https://github.com/IT24102647/AutoCarePro-frontend.git
+
