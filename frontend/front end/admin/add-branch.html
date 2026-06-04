@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add User | AutoCare Pro</title>
+
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+</head>
+
+<body>
+<header>
+  <div class="header-container">
+    <a class="logo">
+      <img src="../assets/images/blue-car-logo.png" alt="AutoCare Pro logo">
+      <span class="logo-text">Auto<span>Care</span>Pro</span>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="admin.html">Dashboard</a></li>
+        <li><a href="service-records.html">Service Record</a></li>
+        <li><a href="branchManagement.html" class="active">Garage Management</a></li>
+        <li><a href="serviceManage.html">Service Management</a></li>
+        <li><a href="userManagement.html">User Management</a></li>
+        <li><a href="../index/index.html">Logout</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="form-section">
+    <h2>Add New Branch</h2>
+    <form id="addVehicleForm">
+
+      <div class="form-group">
+        <label for="branchId">Branch Id</label>
+        <input type="text" id="branchId" placeholder="Enter ID number" required />
+      </div>
+      <div class="form-group">
+        <label for="branch">Branch Name</label>
+        <input type="text" id="branch" placeholder="Enter Branch Name" required />
+      </div>
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input type="text" id="location" placeholder="Enter Location" required />
+      </div>
+      <div class="form-group">
+        <label for="managerName">Manager Name</label>
+        <input type="text" id="managerName" placeholder="Enter Manager Nama" required />
+      </div>  
+      <button type="submit" class="btn">
+        <i class="fas fa-save"></i>
+        Save Vehicle
+      </button>
+    </form>
+    <p id="formMessage"></p>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <h3>Contact Us</h3>
+        <p>123 Rajapihilla Rd, Kurunegala</p>
+        <p>(037) 2640-640</p>
+        <p>support@autocarepro.com</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="admin.html" class="active">Dashboard</a></p>
+        <p><a href="service-records.html">Service Record</a></p>
+        <p><a href="branchManagement.html">Garage Management</a></p>
+        <p><a href="serviceManage.html">Service Management</a></p>
+        <p><a href="userManagement.html">User Management</a></p>
+        <p><a href="../index/index.html" >Logout</a></p>
+      </div>
+    </div>
+    <p>© 2025 AutoCare Pro. All Rights Reserved.</p>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("addVehicleForm");
+      const formMessage = document.getElementById("formMessage");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const newVehicle = {
+          branchId: 0,
+          branch: document.getElementById("branch").value.trim(),
+          location: document.getElementById("location").value.trim(),
+          managerName: document.getElementById("managerName").value.trim(),
+
+          vin: document.getElementById("branchId").value.trim()
+        };
+
+        try {
+          const response = await fetch("http://localhost:8080/api/garages", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(newVehicle)
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to save vehicle record");
+          }
+
+          formMessage.textContent = "✅ Vehicle record added successfully.";
+          formMessage.style.color = "green";
+          form.reset();
+          setTimeout(() => {
+            window.location.href = "branchManagement.html";
+          }, 1000); // Redirect after 1 second
+        } catch (error) {
+          console.error(error);
+          formMessage.textContent = "❌ Error saving vehicle record.";
+          formMessage.style.color = "red";
+        }
+      });
+    });
+  </script>
+</footer>
+</body>
+</html>

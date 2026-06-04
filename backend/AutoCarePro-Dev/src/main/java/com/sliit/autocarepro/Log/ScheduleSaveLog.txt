@@ -1,0 +1,1 @@
+scheduleId: 0, date: Fri Jun 26 15:37:00 IST 2026, time: null, plateNumber: dygyuf, serviceType: hygfyug, status: ScheduledscheduleId: 1, date: Fri Jun 26 14:35:00 IST 2026, time: null, plateNumber: dygyuf, serviceType: hygfyug, status: Scheduled

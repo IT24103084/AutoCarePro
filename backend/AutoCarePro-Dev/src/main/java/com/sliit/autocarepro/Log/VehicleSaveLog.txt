@@ -1,0 +1,1 @@
+vehicleID: 2, make: hwfiug, model: jhfguagy, color: jhh, year: Thu Jun 18 05:30:00 IST 2026, plateNumber: g456, vin: 5646

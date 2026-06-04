@@ -1,0 +1,25 @@
+# Java / Spring Boot
+target/
+*.class
+*.jar
+*.war
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+error_log.txt
+
+# Environment / secrets
+.env
+application-secret.properties
+
+# OS files
+.DS_Store
+Thumbs.db

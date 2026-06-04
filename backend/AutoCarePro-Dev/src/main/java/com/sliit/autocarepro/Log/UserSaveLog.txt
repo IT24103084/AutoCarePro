@@ -1,0 +1,1 @@
+id: 1, name: Admin, email: admin@autocare.com, phone: 0771234567, password: admin123, role: ADMIN
